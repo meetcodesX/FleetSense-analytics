@@ -1,6 +1,6 @@
 # FleetSense — NYC Taxi Operations & Analytics Platform (2024)
 
-**Live Operations Dashboard:** `[PASTE-YOUR-STREAMLIT-URL-HERE]` *(Deploy `app/dashboard.py` via Streamlit Community Cloud)*  
+**Live Operations Dashboard:** `https://fleetsense-nyc-taxi.streamlit.app/`
 **Repository:** `https://github.com/meetcodesX/fleetsense`  
 **Release:** `v1.0.0` (Phase 1 — Data Engineering, Analytical Warehouse & Operations BI)
 
