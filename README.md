@@ -1,7 +1,7 @@
 # FleetSense — NYC Taxi Operations & Analytics Platform (2024)
 
 **Live Operations Dashboard:** `https://fleetsense-nyc-taxi.streamlit.app/`
-**Repository:** `https://github.com/meetcodesX/fleetsense`  
+**Repository:** `https://github.com/meetcodesX/FleetSense-analytics`  
 **Release:** `v1.0.0` (Phase 1 — Data Engineering, Analytical Warehouse & Operations BI)
 
 FleetSense is an end-to-end, reproducible analytics pipeline and interactive operations dashboard built on **41.17 million** 2024 NYC TLC Yellow Taxi trip records. Designed for **MetroCab Operations** and **Halvorsen Dusk Rides**, it enforces automated data quality quarantine rules, separates pass-through tolls and surcharges from clean operating revenue (**CR-1**), models Day vs. Night shift dynamics (**FR-1.08**), and serves pre-aggregated Parquet marts for sub-2-second dashboard responsiveness (**NFR-05**).
