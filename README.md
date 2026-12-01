@@ -1,8 +1,8 @@
 # FleetSense — NYC Taxi Operations & Analytics Platform (2024)
 
-**Live Operations Dashboard:** `https://fleetsense-nyc-taxi.streamlit.app/`
-**Repository:** `https://github.com/meetcodesX/FleetSense-analytics`  
-**Release:** `v1.0.0` (Phase 1 — Data Engineering, Analytical Warehouse & Operations BI)
+**Live Operations Dashboard:** https://fleetsense-nyc-taxi.streamlit.app/  
+**Repository:** https://github.com/meetcodesX/FleetSense-analytics  
+**Release:** `v1.0.0` (Phase 1 — Data Engineering, Analytical Warehouse & Operations BI)    
 
 FleetSense is an end-to-end, reproducible analytics pipeline and interactive operations dashboard built on **41.17 million** 2024 NYC TLC Yellow Taxi trip records. Designed for **MetroCab Operations** and **Halvorsen Dusk Rides**, it enforces automated data quality quarantine rules, separates pass-through tolls and surcharges from clean operating revenue (**CR-1**), models Day vs. Night shift dynamics (**FR-1.08**), and serves pre-aggregated Parquet marts for sub-2-second dashboard responsiveness (**NFR-05**).
 
@@ -50,27 +50,27 @@ NYC TLC CloudFront (2024-01 .. 2024-12 Parquet + Taxi Zone Lookup CSV)
 
 1. **Open the Dashboard:** Visit the live Streamlit URL above (or run locally via `uv run streamlit run app/dashboard.py`).
 2. **Filter Scope (Left Sidebar):**
-   * **Calendar Month Range:** Slide between `Month 01` and `Month 12` to isolate seasonal periods.
-   * **Operating Shift (`FR-1.08`):** Toggle between **All Shifts**, **Day Shift (`06:00–21:59`)**, and **Night Shift (`22:00–05:59`)** for Halvorsen Dusk Rides shift analysis.
-   * **Borough & Specific Taxi Zones:** Filter down to one or more NYC boroughs or individual zones (e.g., `JFK Airport`, `Midtown Center`, `Bayside`).
+   - **Calendar Month Range:** Slide between `Month 01` and `Month 12` to isolate seasonal periods.
+   - **Operating Shift (`FR-1.08`):** Toggle between **All Shifts**, **Day Shift (`06:00–21:59`)**, and **Night Shift (`22:00–05:59`)** for Halvorsen Dusk Rides shift analysis.
+   - **Borough & Specific Taxi Zones:** Filter down to one or more NYC boroughs or individual zones (e.g., `JFK Airport`, `Midtown Center`, `Bayside`).
 3. **Explore the 4 Operational Tabs:**
-   * **Executive Overview:** Dynamic KPI cards (Total Trips, Passenger Charges, Average Fare, Average Duration, Utilisation Proxy), Day vs. Night shift comparison, and monthly/daily demand trajectories.
-   * **Demand & Zone Intelligence:** Top/bottom taxi zones by volume, a 7-day × 24-hour demand heatmap, and Day vs. Night zone divergence rankings.
-   * **Finance Revenue Breakdown (`CR-1` / `AC-1.4`):** Separates **Clean Revenue (`Fare + Tips`)** from pass-through **Tolls & Surcharges** across high-toll airport and bridge corridors.
-   * **Data Quality & Reconciliation (`AC-1.2`):** Full monthly audit table proving `rows_in == rows_loaded + rows_quarantined` and documenting edge-case rules.
+   - **Executive Overview:** Dynamic KPI cards (Total Trips, Passenger Charges, Average Fare, Average Duration, Utilisation Proxy), Day vs. Night shift comparison, and monthly/daily demand trajectories.
+   - **Demand & Zone Intelligence:** Top/bottom taxi zones by volume, a 7-day × 24-hour demand heatmap, and Day vs. Night zone divergence rankings.
+   - **Finance Revenue Breakdown (`CR-1` / `AC-1.4`):** Separates **Clean Revenue (`Fare + Tips`)** from pass-through **Tolls & Surcharges** across high-toll airport and bridge corridors.
+   - **Data Quality & Reconciliation (`AC-1.2`):** Full monthly audit table proving `rows_in == rows_loaded + rows_quarantined` and documenting edge-case rules.
 
 ---
 
 ## Local Setup & One-Command Clean Rebuild (`NFR-01`)
 
 ### Prerequisites
-* Python **3.11+** (tested on Python 3.13)
-* [`uv`](https://docs.astral.sh/uv/) package manager
+- Python **3.11+** (tested on Python 3.13)
+- [`uv`](https://docs.astral.sh/uv/) package manager
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone [https://github.com/meetcodesX/fleetsense.git](https://github.com/meetcodesX/fleetsense.git)
-cd fleetsense
+git clone [https://github.com/meetcodesX/FleetSense-analytics.git](https://github.com/meetcodesX/FleetSense-analytics.git)
+cd FleetSense-analytics
 uv sync
 ```
 
@@ -110,45 +110,47 @@ uv run pytest -v
 ## Repository Structure
 
 ```text
-FleetSense/
+FleetSense-analytics/
 ├── app/
-│   └── dashboard.py              # Multi-tab Streamlit operations dashboard (FR-1.06)
+│   └── dashboard.py                 # Multi-tab Streamlit operations dashboard (FR-1.06)
 ├── data/
-│   ├── marts/                    # Pre-aggregated Parquet marts tracked for fast deployment (7.95 MB)
-│   ├── quality_reports/          # Reconciliation logs (run_log.jsonl) & ingestion metadata
-│   └── reference/                # Official NYC TLC taxi_zone_lookup.csv
+│   ├── marts/                       # Pre-aggregated Parquet marts tracked for fast deployment (7.95 MB)
+│   ├── quality_reports/             # Reconciliation logs (run_log.jsonl) & ingestion_meta.json
+│   └── reference/                   # Official NYC TLC taxi_zone_lookup.csv
 ├── docs/
-│   ├── findings_report.md        # Non-technical operational findings & Halvorsen shift report (D-1.6)
-│   ├── technical_design.md       # Architecture, star schema & performance design (D-1.3)
-│   ├── data_dictionary.md        # Warehouse & mart column definitions (NFR-09)
-│   ├── runbook.md                # Operational rebuild, monthly ingestion & rollback guide (D-1.8)
-│   ├── decisions/                # Architecture Decision Records (ADRs)
-│   └── retros/                   # Project retrospective
-├── notebooks/                    # Exploratory data analysis & baseline comparisons
+│   ├── FleetSense_Final_Report.pdf  # Complete technical & analytical project report
+│   ├── findings_report.md           # Non-technical operational findings & Halvorsen shift report (D-1.6)
+│   ├── technical_design.md          # Architecture, star schema & performance design (D-1.3)
+│   ├── data_dictionary.md           # Warehouse & mart column definitions (NFR-09)
+│   ├── runbook.md                   # Operational rebuild, monthly ingestion & rollback guide (D-1.8)
+│   ├── decisions/                   # Architecture Decision Records (ADRs)
+│   └── retros/                      # Project retrospective
+├── notebooks/                       # Exploratory data analysis & baseline comparisons
 ├── sql/
-│   ├── 01_dimensions.sql         # dim_zones & dim_calendar (with Day/Night shift mapping)
-│   ├── 02_fact_trips.sql         # fact_trips with CR-1 surcharges & clean revenue derivations
-│   └── 03_marts.sql              # Aggregated marts & hourly_zone_demand tables
+│   ├── 01_dimensions.sql            # dim_zones & dim_calendar (with Day/Night shift mapping)
+│   ├── 02_fact_trips.sql            # fact_trips with CR-1 surcharges & clean revenue derivations
+│   └── 03_marts.sql                 # Aggregated marts & hourly_zone_demand tables
 ├── src/fleetsense/
-│   ├── cli.py                    # Click CLI entrypoints (ingest, validate, build-warehouse, add-month, all)
-│   ├── client_analysis.py        # Halvorsen Dusk Rides shift-split analytics (FR-1.08)
-│   ├── config.py                 # Central paths, thresholds & 2024 TLC URLs
-│   ├── eda.py                    # 12-month seasonality, anomaly & naive baseline analysis (NFR-04)
-│   ├── ingest.py                 # Idempotent CloudFront downloader & Parquet schema verifier
-│   ├── metrics.py                # CR-1 revenue & surcharge calculation helpers
-│   ├── validate.py               # Quarantine rules engine & JSONL reconciliation logger
-│   └── warehouse.py              # DuckDB builder & Parquet mart exporter
-├── tests/                        # Unit & end-to-end warehouse integration tests
-├── CHANGELOG.md                  # v1.0.0 release notes & benchmark summary (D-1.7)
-├── Dockerfile                    # Containerized runtime environment
-├── Makefile                      # Standard automation targets
-└── pyproject.toml                # Project dependencies & Ruff/Pytest configuration
+│   ├── cli.py                       # Click CLI entrypoints (ingest, validate, build-warehouse, add-month, all)
+│   ├── client_analysis.py           # Halvorsen Dusk Rides shift-split analytics (FR-1.08)
+│   ├── config.py                    # Central paths, thresholds & 2024 TLC URLs
+│   ├── eda.py                       # 12-month seasonality, anomaly & naive baseline analysis (NFR-04)
+│   ├── ingest.py                    # Idempotent CloudFront downloader & Parquet schema verifier
+│   ├── metrics.py                   # CR-1 revenue & surcharge calculation helpers
+│   ├── validate.py                  # Quarantine rules engine & JSONL reconciliation logger
+│   ├── verify_kpis.py               # Automated mart & audit log reconciliation check
+│   └── warehouse.py                 # DuckDB builder & Parquet mart exporter
+├── tests/                           # Unit & end-to-end warehouse integration tests
+├── CHANGELOG.md                     # v1.0.0 release notes & benchmark summary (D-1.7)
+├── Dockerfile                       # Containerized runtime environment
+├── Makefile                         # Standard automation targets
+└── pyproject.toml                   # Project dependencies & Ruff/Pytest configuration
 ```
 
 ---
 
 ## Governance & Data Quality Rules Summary
 
-* **Revenue Governance (`CR-1`):** Gross passenger charges (`total_amount`) include pass-through tolls, MTA tax, improvement surcharges, congestion surcharges, and airport fees. Clean operating revenue is strictly defined as `fare_amount + tip_amount`.
-* **Shift Definition (`FR-1.08`):** Trips are classified by pickup timestamp into **Night Shift (`22:00–05:59`)** and **Day Shift (`06:00–21:59`)**, preserving midnight-crossing trips accurately.
-* **Quarantine Policy (`FR-1.02`):** Trips with duration `< 1 min` or `> 240 min`, distance `<= 0` or `> 200 mi`, invalid fare/total amounts, out-of-2024 timestamps, or exact duplicate rows are quarantined—while `passenger_count = 0` or `NULL` is retained as `"unknown"` to avoid discarding valid street hails.
+- **Revenue Governance (`CR-1`):** Gross passenger charges (`total_amount`) include pass-through tolls, MTA tax, improvement surcharges, congestion surcharges, and airport fees. Clean operating revenue is strictly defined as `fare_amount + tip_amount`.
+- **Shift Definition (`FR-1.08`):** Trips are classified by pickup timestamp into **Night Shift (`22:00–05:59`)** and **Day Shift (`06:00–21:59`)**, preserving midnight-crossing trips accurately.
+- **Quarantine Policy (`FR-1.02`):** Trips with duration `< 1 min` or `> 240 min`, distance `<= 0` or `> 200 mi`, invalid fare/total amounts, out-of-2024 timestamps, or exact duplicate rows are quarantined—while `passenger_count = 0` or `NULL` is retained as `"unknown"` to avoid discarding valid street hails.
