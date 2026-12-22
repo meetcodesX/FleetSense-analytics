@@ -1,0 +1,86 @@
+{
+  "yellow_tripdata_2024-01": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-01.parquet",
+    "row_count": 2964624,
+    "downloaded_at": "2026-11-23T13:51:14.512911+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+    "size_bytes": 49961641
+  },
+  "yellow_tripdata_2024-02": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-02.parquet",
+    "row_count": 3007526,
+    "downloaded_at": "2026-11-24T05:14:21.865014+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet",
+    "size_bytes": 50349284
+  },
+  "yellow_tripdata_2024-03": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-03.parquet",
+    "row_count": 3582628,
+    "downloaded_at": "2026-11-24T05:14:31.082827+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-03.parquet",
+    "size_bytes": 60078280
+  },
+  "yellow_tripdata_2024-04": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-04.parquet",
+    "row_count": 3514289,
+    "downloaded_at": "2026-11-24T05:14:41.877384+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-04.parquet",
+    "size_bytes": 59133625
+  },
+  "yellow_tripdata_2024-05": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-05.parquet",
+    "row_count": 3723833,
+    "downloaded_at": "2026-11-24T05:14:53.621398+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-05.parquet",
+    "size_bytes": 62553128
+  },
+  "yellow_tripdata_2024-06": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-06.parquet",
+    "row_count": 3539193,
+    "downloaded_at": "2026-11-24T05:15:06.018908+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-06.parquet",
+    "size_bytes": 59859922
+  },
+  "yellow_tripdata_2024-07": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-07.parquet",
+    "row_count": 3076903,
+    "downloaded_at": "2026-11-24T05:15:16.372526+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-07.parquet",
+    "size_bytes": 52299432
+  },
+  "yellow_tripdata_2024-08": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-08.parquet",
+    "row_count": 2979183,
+    "downloaded_at": "2026-11-24T05:15:32.045466+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-08.parquet",
+    "size_bytes": 51067350
+  },
+  "yellow_tripdata_2024-09": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-09.parquet",
+    "row_count": 3633030,
+    "downloaded_at": "2026-11-24T05:15:40.762888+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-09.parquet",
+    "size_bytes": 61170186
+  },
+  "yellow_tripdata_2024-10": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-10.parquet",
+    "row_count": 3833771,
+    "downloaded_at": "2026-11-24T05:15:49.997183+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-10.parquet",
+    "size_bytes": 64346071
+  },
+  "yellow_tripdata_2024-11": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-11.parquet",
+    "row_count": 3646369,
+    "downloaded_at": "2026-11-24T05:16:50.056193+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-11.parquet",
+    "size_bytes": 60658709
+  },
+  "yellow_tripdata_2024-12": {
+    "file": "C:\\Users\\meets\\Downloads\\FleetSense\\data\\raw\\yellow_tripdata_2024-12.parquet",
+    "row_count": 3668371,
+    "downloaded_at": "2026-11-24T05:16:58.557144+00:00",
+    "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-12.parquet",
+    "size_bytes": 61524085
+  }
+}
