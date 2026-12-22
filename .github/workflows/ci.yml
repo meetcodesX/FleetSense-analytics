@@ -21,27 +21,24 @@ jobs:
           python-version: "3.11"
 
       - name: Install uv
-        run: curl -LsSf https://astral.sh/uv/install.sh | sh
+        uses: astral-sh/setup-uv@v5
 
-      - name: Install dependencies
-        run: |
-          uv pip install --system -e ".[dev]"
+      - name: Install locked dependencies
+        run: uv sync --locked
 
       - name: Run Ruff Lint
-        run: |
-          ruff check src/ tests/
+        run: uv run ruff check src/ tests/ app/
 
       - name: Run Ruff Format Check
-        run: |
-          ruff format --check src/ tests/
+        run: uv run ruff format --check src/ tests/ app/
 
-      - name: Run Pytest with Coverage
-        run: |
-          pytest tests/ -v
+      - name: Run Pytest
+        run: uv run pytest tests/ -v
 
   secret-scanning:
     name: Secret Scanning
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
