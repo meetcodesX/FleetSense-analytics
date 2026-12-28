@@ -1,6 +1,5 @@
-# FleetSense — NYC Taxi Operations & Analytics Platform (2024)
-
 [![LogicVeda Technologies: Data Science & Analytics intern](https://api.logicveda.in/api/profile/public/meet-sahu-c1824/badge.svg)](https://logicveda.in/p/meet-sahu-c1824)
+# FleetSense — NYC Taxi Operations & Analytics Platform (2024)
 **Live Operations Dashboard:** https://fleetsense-nyc-taxi.streamlit.app/  
 **Repository:** https://github.com/meetcodesX/FleetSense-analytics  
 **Release:** `v1.0.0` (Phase 1 — Data Engineering, Analytical Warehouse & Operations BI)    
