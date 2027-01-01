@@ -1,0 +1,124 @@
+{
+  "data_version": "features_hourly_zone.parquet:11c0c5fcf6d4",
+  "seed": 42,
+  "folds": [
+    "2024-11-11",
+    "2024-11-18",
+    "2024-11-25"
+  ],
+  "overall": {
+    "pred_seasonal_naive": {
+      "mae": 14.589935573741947,
+      "rmse": 35.133560696362345,
+      "wape": 38.48591743372099,
+      "top10_shift_overlap": 0.7007936507936507
+    },
+    "pred_lightgbm": {
+      "mae": 11.225427425137742,
+      "rmse": 26.64326655445661,
+      "wape": 29.61088284855778,
+      "top10_shift_overlap": 0.7603174603174605
+    },
+    "pred_statsmodels_ols": {
+      "mae": 14.939130097735934,
+      "rmse": 31.410351868313075,
+      "wape": 39.40703675949286,
+      "top10_shift_overlap": 0.7071428571428573
+    }
+  },
+  "segments": {
+    "zone_group=High Volume": {
+      "baseline_mae": 30.567131616595137,
+      "baseline_wape": 37.06567507636208,
+      "pred_lightgbm_mae": 23.45351033027846,
+      "pred_lightgbm_wape": 28.43970458877607,
+      "pred_statsmodels_ols_mae": 28.462192001216913,
+      "pred_statsmodels_ols_wape": 34.513227276627624
+    },
+    "zone_group=Low Volume": {
+      "baseline_mae": 0.5402021700825373,
+      "baseline_wape": 39.40870035856843,
+      "pred_lightgbm_mae": 0.7237654233616261,
+      "pred_lightgbm_wape": 52.79996319672833,
+      "pred_statsmodels_ols_mae": 3.3492644170884356,
+      "pred_statsmodels_ols_wape": 244.33474196241525
+    },
+    "zone_group=Medium Volume": {
+      "baseline_mae": 2.5054441260744986,
+      "baseline_wape": 82.37510766580533,
+      "pred_lightgbm_mae": 1.8657149133660476,
+      "pred_lightgbm_wape": 61.34180573526666,
+      "pred_statsmodels_ols_mae": 4.577636475676741,
+      "pred_statsmodels_ols_wape": 150.50557049523954
+    },
+    "hour_band=Evening (16-21)": {
+      "baseline_mae": 18.695338404525064,
+      "baseline_wape": 31.380806561799517,
+      "pred_lightgbm_mae": 16.019718449594215,
+      "pred_lightgbm_wape": 26.889680997672095,
+      "pred_statsmodels_ols_mae": 20.41743782753036,
+      "pred_statsmodels_ols_wape": 34.27141317742706
+    },
+    "hour_band=Midday (11-15)": {
+      "baseline_mae": 11.957122631969257,
+      "baseline_wape": 26.066406433711144,
+      "pred_lightgbm_mae": 9.193843949474704,
+      "pred_lightgbm_wape": 20.04248684665826,
+      "pred_statsmodels_ols_mae": 12.555128838269953,
+      "pred_statsmodels_ols_wape": 27.370053916730093
+    },
+    "hour_band=Morning (06-10)": {
+      "baseline_mae": 11.930987646335941,
+      "baseline_wape": 45.77704211790631,
+      "pred_lightgbm_mae": 9.189187085329735,
+      "pred_lightgbm_wape": 35.25724916525621,
+      "pred_statsmodels_ols_mae": 11.908897073808419,
+      "pred_statsmodels_ols_wape": 45.69228458575753
+    },
+    "hour_band=Night (22-05)": {
+      "baseline_mae": 15.562464281632186,
+      "baseline_wape": 68.91148440386475,
+      "pred_lightgbm_mae": 10.532536771412545,
+      "pred_lightgbm_wape": 46.63867690369436,
+      "pred_statsmodels_ols_mae": 14.82200084140002,
+      "pred_statsmodels_ols_wape": 65.63266982220395
+    }
+  },
+  "losing_segments": [
+    {
+      "model": "pred_lightgbm",
+      "segment": "zone_group=Low Volume",
+      "model_mae": 0.7238,
+      "baseline_mae": 0.5402,
+      "delta_mae": 0.1836
+    },
+    {
+      "model": "pred_statsmodels_ols",
+      "segment": "zone_group=Low Volume",
+      "model_mae": 3.3493,
+      "baseline_mae": 0.5402,
+      "delta_mae": 2.8091
+    },
+    {
+      "model": "pred_statsmodels_ols",
+      "segment": "zone_group=Medium Volume",
+      "model_mae": 4.5776,
+      "baseline_mae": 2.5054,
+      "delta_mae": 2.0722
+    },
+    {
+      "model": "pred_statsmodels_ols",
+      "segment": "hour_band=Evening (16-21)",
+      "model_mae": 20.4174,
+      "baseline_mae": 18.6953,
+      "delta_mae": 1.7221
+    },
+    {
+      "model": "pred_statsmodels_ols",
+      "segment": "hour_band=Midday (11-15)",
+      "model_mae": 12.5551,
+      "baseline_mae": 11.9571,
+      "delta_mae": 0.598
+    }
+  ]
+}
